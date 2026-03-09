@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CurrencyVision — AI Forex Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Currency<span>Vision</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="predict.html">Forecast</a>
+      <a href="about.html">About</a>
+    </div>
+    <a href="predict.html" class="nav-cta">Get Forecast →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="gridCanvas" class="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="pulse-dot"></span> AI-POWERED FOREX INTELLIGENCE</div>
+      <h1 class="hero-title">Know Where the<br><em>Rupee</em> is Headed</h1>
+      <p class="hero-sub">Real-time exchange rate forecasting for INR against USD, EUR and GBP — powered by deep learning trained on 10 years of market data.</p>
+      <div class="hero-actions">
+        <a href="predict.html" class="btn-primary">Start Forecasting →</a>
+        <a href="about.html" class="btn-ghost">How it works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><span class="h-num">10</span><span class="h-label">Years of Data</span></div>
+        <div class="h-divider"></div>
+        <div class="h-stat"><span class="h-num">3</span><span class="h-label">Currency Pairs</span></div>
+        <div class="h-divider"></div>
+        <div class="h-stat"><span class="h-num">99%+</span><span class="h-label">Accuracy</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <canvas id="heroChart"></canvas>
+    </div>
+    <div class="ticker-bar">
+      <div class="ticker-track" id="ticker"></div>
+    </div>
+  </section>
+
+  <!-- PAIRS SECTION -->
+  <section class="pairs-section">
+    <div class="pairs-header">
+      <div class="section-tag">SUPPORTED PAIRS</div>
+      <h2>Three Currency Pairs.<br>One Intelligent Platform.</h2>
+    </div>
+    <div class="pairs-grid">
+      <a href="predict.html?pair=INR/USD" class="pair-card">
+        <div class="pair-flags">🇮🇳 → 🇺🇸</div>
+        <div class="pair-name">INR / USD</div>
+        <div class="pair-rate" id="rate-usd">Loading...</div>
+        <div class="pair-trend up" id="trend-usd">↑</div>
+        <div class="pair-cta">Forecast →</div>
+      </a>
+      <a href="predict.html?pair=INR/EUR" class="pair-card featured">
+        <div class="pair-badge">MOST TRACKED</div>
+        <div class="pair-flags">🇮🇳 → 🇪🇺</div>
+        <div class="pair-name">INR / EUR</div>
+        <div class="pair-rate" id="rate-eur">Loading...</div>
+        <div class="pair-trend up" id="trend-eur">↑</div>
+        <div class="pair-cta">Forecast →</div>
+      </a>
+      <a href="predict.html?pair=INR/GBP" class="pair-card">
+        <div class="pair-flags">🇮🇳 → 🇬🇧</div>
+        <div class="pair-name">INR / GBP</div>
+        <div class="pair-rate" id="rate-gbp">Loading...</div>
+        <div class="pair-trend down" id="trend-gbp">↓</div>
+        <div class="pair-cta">Forecast →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="section-tag">HOW IT WORKS</div>
+    <h2>Forecast in 3 Simple Steps</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">💱</div>
+        <h3>Select Currency</h3>
+        <p>Choose the INR currency pair you want to forecast — USD, EUR, or GBP.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">📅</div>
+        <h3>Pick Horizon</h3>
+        <p>Choose how far ahead you want to forecast — 7, 30, or 60 days.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">📊</div>
+        <h3>Get Forecast</h3>
+        <p>Our AI instantly generates predictions with confidence metrics and visual charts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <h2>Ready to forecast<br>exchange rates?</h2>
+    <p>Join thousands of traders and analysts using CurrencyVision for smarter decisions.</p>
+    <a href="predict.html" class="btn-primary large">Launch Forecaster →</a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">Currency<span>Vision</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="predict.html">Forecast</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="footer-copy">© 2025 CurrencyVision. AI-powered forex intelligence.</div>
+  </footer>
+
+  <script src="static/js/main.js"></script>
+  <script>
+    // Ticker
+    const items = ['INR/USD  83.52 ▲0.12%','INR/EUR  90.18 ▼0.08%','INR/GBP  105.74 ▲0.21%','USD/EUR  1.08 ▼0.03%','GBP/USD  1.27 ▲0.15%','INR/JPY  0.89 ▲0.05%'];
+    const t = document.getElementById('ticker');
+    t.innerHTML = [...items,...items].map(i=>`<span class="tick-item">${i}</span>`).join('');
+
+    // Grid canvas
+    const canvas = document.getElementById('gridCanvas');
+    const ctx = canvas.getContext('2d');
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+      drawGrid();
+    }
+    function drawGrid() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.strokeStyle = 'rgba(0,255,170,0.035)';
+      ctx.lineWidth = 1;
+      for(let x=0;x<canvas.width;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke();}
+      for(let y=0;y<canvas.height;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke();}
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Hero mini chart
+    const hc = document.getElementById('heroChart');
+    if(typeof Chart !== 'undefined') {
+      // generate fake sparkline
+      let v = 83, vals = [], labels = [];
+      for(let i=0;i<60;i++){
+        v += (Math.random()-0.48)*0.3;
+        vals.push(parseFloat(v.toFixed(2)));
+        labels.push('');
+      }
+      new Chart(hc, {
+        type:'line',
+        data:{ labels, datasets:[{
+          data: vals,
+          borderColor:'#00ffaa',
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: true,
+          backgroundColor:'rgba(0,255,170,0.06)',
+          tension: 0.4
+        }]},
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          plugins:{legend:{display:false},tooltip:{enabled:false}},
+          scales:{x:{display:false},y:{display:false}},
+          animation:{duration:1200}
+        }
+      });
+    }
+
+    // Fetch LIVE rates from Flask backend
+    async function fetchLiveRates() {
+      try {
+        const res  = await fetch('http://127.0.0.1:5000/api/live-rates');
+        const data = await res.json();
+        const r    = data.rates;
+        document.getElementById('rate-usd').textContent = '₹ ' + r['INR/USD'].toFixed(2);
+        document.getElementById('rate-eur').textContent = '₹ ' + r['INR/EUR'].toFixed(2);
+        document.getElementById('rate-gbp').textContent = '₹ ' + r['INR/GBP'].toFixed(2);
+
+        // Show last updated
+        const badge = document.createElement('div');
+        badge.style.cssText = 'text-align:center;font-size:11px;color:#3d5068;margin-top:8px;letter-spacing:1px';
+        badge.textContent = `LIVE RATES · ${data.source} · Updated: ${data.last_updated}`;
+        document.querySelector('.pairs-grid').after(badge);
+      } catch(e) {
+        // Fallback if backend not running
+        document.getElementById('rate-usd').textContent = '₹ 83.52';
+        document.getElementById('rate-eur').textContent = '₹ 90.18';
+        document.getElementById('rate-gbp').textContent = '₹ 105.74';
+      }
+    }
+    fetchLiveRates();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</body>
+</html>

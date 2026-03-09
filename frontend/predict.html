@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forecast — CurrencyVision</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Currency<span>Vision</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="predict.html" class="active">Forecast</a>
+      <a href="about.html">About</a>
+    </div>
+    <a href="predict.html" class="nav-cta">Get Forecast →</a>
+  </nav>
+
+  <div class="page-header">
+    <div class="section-tag">AI FORECAST</div>
+    <h1>Exchange Rate Forecast</h1>
+    <p>Select a currency pair and forecast horizon to get AI-powered predictions.</p>
+  </div>
+
+  <div class="predict-layout">
+
+    <!-- CONTROLS -->
+    <div class="controls-panel">
+
+      <div class="control-group">
+        <span class="control-label">Currency Pair</span>
+        <div class="control-options" id="currencyGroup">
+          <button class="control-btn active" data-val="INR/USD">
+            <span class="cb-flag">🇮🇳→🇺🇸</span>
+            <span class="cb-name">INR / USD</span>
+          </button>
+          <button class="control-btn" data-val="INR/EUR">
+            <span class="cb-flag">🇮🇳→🇪🇺</span>
+            <span class="cb-name">INR / EUR</span>
+          </button>
+          <button class="control-btn" data-val="INR/GBP">
+            <span class="cb-flag">🇮🇳→🇬🇧</span>
+            <span class="cb-name">INR / GBP</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Forecast Horizon</span>
+        <div class="control-options" id="daysGroup">
+          <button class="control-btn" data-val="7">7 Days <span class="cb-tag">Short term</span></button>
+          <button class="control-btn active" data-val="30">30 Days <span class="cb-tag">Mid term</span></button>
+          <button class="control-btn" data-val="60">60 Days <span class="cb-tag">Long term</span></button>
+        </div>
+      </div>
+
+      <button class="run-btn" id="runBtn">
+        <span id="btnText">▶ Generate Forecast</span>
+      </button>
+
+      <div class="current-rate-box">
+        <div class="control-label">Current Rate</div>
+        <div class="big-rate" id="currentRate">—</div>
+        <div class="rate-pair" id="ratePair">INR / USD</div>
+      </div>
+
+    </div>
+
+    <!-- CHART PANEL -->
+    <div class="chart-panel">
+
+      <div class="chart-top">
+        <div>
+          <div class="chart-title" id="chartTitle">INR/USD — 30 Day Forecast</div>
+          <div class="chart-subtitle" id="chartSub">Historical prices + AI prediction</div>
+        </div>
+        <div class="accuracy-badge" id="accBadge">
+          <span>Accuracy</span>
+          <strong id="accVal">—</strong>
+        </div>
+      </div>
+
+      <!-- FORECAST CARDS -->
+      <div class="forecast-cards">
+        <div class="fc-card">
+          <div class="fc-label">Current</div>
+          <div class="fc-val" id="fc-current">—</div>
+        </div>
+        <div class="fc-card highlight">
+          <div class="fc-label">7-Day Forecast</div>
+          <div class="fc-val" id="fc-7">—</div>
+          <div class="fc-change" id="fc-7c">—</div>
+        </div>
+        <div class="fc-card highlight">
+          <div class="fc-label">30-Day Forecast</div>
+          <div class="fc-val" id="fc-30">—</div>
+          <div class="fc-change" id="fc-30c">—</div>
+        </div>
+        <div class="fc-card">
+          <div class="fc-label">Trend</div>
+          <div class="fc-val" id="fc-trend">—</div>
+        </div>
+      </div>
+
+      <!-- CHART -->
+      <div class="chart-container">
+        <div class="loading-overlay hidden" id="loadingOverlay">
+          <div class="spinner"></div>
+          <span>Generating forecast...</span>
+        </div>
+        <canvas id="predChart"></canvas>
+      </div>
+
+      <!-- METRICS -->
+      <div class="metrics-row">
+        <div class="metric-box">
+          <div class="m-label">RMSE</div>
+          <div class="m-val" id="m-rmse">—</div>
+          <div class="m-desc">Root Mean Square Error</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">MAE</div>
+          <div class="m-val" id="m-mae">—</div>
+          <div class="m-desc">Mean Absolute Error</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">MSE</div>
+          <div class="m-val" id="m-mse">—</div>
+          <div class="m-desc">Mean Squared Error</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">MAPE</div>
+          <div class="m-val" id="m-mape">—</div>
+          <div class="m-desc">Mean Abs % Error</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="static/js/main.js"></script>
+  <script src="static/js/predict.js"></script>
+</body>
+</html>
